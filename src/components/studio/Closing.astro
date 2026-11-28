@@ -1,0 +1,182 @@
+---
+import logo from '../../../public/nava-symbol.svg?raw';
+import { PRACTICES } from '../../data/agency';
+---
+
+<section id="contact" class="contact-section wrap">
+  <h2 data-reveal>What’s your<br />next <em>big thing?</em></h2>
+  
+  <div class="contact-bottom">
+    <p class="contact-intro">
+      A new product. A better platform. A problem worth solving.<br />
+      Share your project requirements below, or email us directly at <a href="mailto:navatattya@gmail.com" class="text-link">navatattya@gmail.com</a>.
+    </p>
+
+    <div class="contact-inquiry-box">
+      <form id="studio-inquiry-form" class="inquiry-form">
+        
+        <div class="inquiry-grid">
+          <div class="inquiry-field">
+            <label for="inquiry-name" class="inquiry-label">Your Name &amp; Company *</label>
+            <input
+              type="text"
+              id="inquiry-name"
+              name="name"
+              autocomplete="name"
+              required
+              placeholder="Maya Chen, Acme Corp"
+              class="inquiry-input"
+            />
+          </div>
+
+          <div class="inquiry-field">
+            <label for="inquiry-email" class="inquiry-label">Work Email *</label>
+            <input
+              type="email"
+              id="inquiry-email"
+              name="email"
+              autocomplete="email"
+              required
+              placeholder="maya@acme.com"
+              class="inquiry-input"
+            />
+          </div>
+        </div>
+
+        <div class="inquiry-grid">
+          <div class="inquiry-field">
+            <label for="inquiry-practice" class="inquiry-label">Practice Area</label>
+            <select id="inquiry-practice" name="practice" class="inquiry-select">
+              <option value="General Exploration">General Project / Not Sure Yet</option>
+              {PRACTICES.map((p) => (
+                <option value={p.title}>{p.title} — {p.descriptor}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="inquiry-field">
+            <label for="inquiry-org" class="inquiry-label">Organization / Location</label>
+            <input
+              type="text"
+              id="inquiry-org"
+              name="organization"
+              autocomplete="organization"
+              placeholder="e.g. Jakarta, Singapore, Remote"
+              class="inquiry-input"
+            />
+          </div>
+        </div>
+
+        <div class="inquiry-field">
+          <label for="inquiry-message" class="inquiry-label">Project Scope &amp; Goals *</label>
+          <textarea
+            id="inquiry-message"
+            name="message"
+            required
+            rows="4"
+            placeholder="Tell us about what you want to build, key requirements, estimated timeline, or technical challenges..."
+            class="inquiry-textarea"
+          ></textarea>
+        </div>
+
+        <div id="inquiry-status" class="inquiry-msg" role="status" aria-live="polite"></div>
+
+        <div class="inquiry-actions">
+          <button type="submit" id="inquiry-submit-btn" class="pill dark">
+            <span>Send project brief →</span>
+          </button>
+          
+          <div class="inquiry-direct">
+            Or reach out directly: <a href="mailto:navatattya@gmail.com">navatattya@gmail.com</a>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer wrap">
+  <p>PT Nava Tattva Teknologi<br />Jakarta, Indonesia · Working everywhere</p>
+  <span>© {new Date().getFullYear()} Nava Tattva</span>
+  <a href="#top">Back to top</a>
+  <a class="footer-brand" href="/">nava tattva<span class="footer-symbol" aria-hidden="true" set:html={logo} /></a>
+</footer>
+
+<script>
+  import { trackInquiry } from '../../utils/analytics';
+
+  const form = document.getElementById('studio-inquiry-form') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('inquiry-submit-btn') as HTMLButtonElement | null;
+  const statusBox = document.getElementById('inquiry-status') as HTMLDivElement | null;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form || !submitBtn) return;
+
+    const formData = new FormData(form);
+    const name = (formData.get('name') as string)?.trim() || '';
+    const email = (formData.get('email') as string)?.trim() || '';
+    const practice = (formData.get('practice') as string)?.trim() || 'General';
+    const organization = (formData.get('organization') as string)?.trim() || '';
+    const message = (formData.get('message') as string)?.trim() || '';
+
+    if (!name || !email || !message) {
+      if (statusBox) {
+        statusBox.textContent = 'Please fill out all required fields (*).';
+        statusBox.className = 'inquiry-msg error';
+      }
+      return;
+    }
+
+    // Set loading state
+    const originalBtnText = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span>Transmitting brief...</span>';
+    if (statusBox) statusBox.style.display = 'none';
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, practice, organization, message })
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok && data.success) {
+        if (statusBox) {
+          statusBox.textContent = data.message || 'Thank you. Your project brief has been received. We will respond within 24 hours.';
+          statusBox.className = 'inquiry-msg success';
+        }
+        submitBtn.innerHTML = '<span>✓ Brief Transmitted</span>';
+        form.reset();
+        
+        // Track conversion in Analytics / GTM
+        trackInquiry(practice, organization);
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnText;
+        }, 5000);
+      } else {
+        const errorText = data.error || 'Failed to submit. Please email us directly at navatattya@gmail.com.';
+        if (statusBox) {
+          statusBox.textContent = errorText;
+          statusBox.className = 'inquiry-msg error';
+        }
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+      }
+    } catch (err) {
+      console.warn('[Contact Submit Network Error]', err);
+      if (statusBox) {
+        statusBox.textContent = 'Network error. Please email us directly at navatattya@gmail.com.';
+        statusBox.className = 'inquiry-msg error';
+      }
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnText;
+    }
+  });
+</script>

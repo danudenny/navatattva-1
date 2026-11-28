@@ -1,0 +1,152 @@
+---
+// Project Inquiry / Contact Section
+---
+
+<section id="contact" class="py-20 sm:py-28 bg-[#111111] text-[#F3F1EA] border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+      
+      <!-- Left: Narrative & Contact Info (Cols 1-5) -->
+      <div class="lg:col-span-5 space-y-8">
+        <div class="space-y-3">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5A1F] font-bold">
+            07 / INITIATE ENGAGEMENT
+          </p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#F3F1EA] leading-tight">
+            Start an engineering dialogue.
+          </h2>
+        </div>
+
+        <p class="text-base text-[#A0A0A0] leading-relaxed">
+          Whether you are modernizing a high-scale commerce flagship, architecting a multi-tenant SaaS platform, or integrating domain intelligence, our engineering team is ready to evaluate your requirements.
+        </p>
+
+        <div class="space-y-4 pt-4 border-t border-white/10 font-mono text-xs text-[#DCD8CB]">
+          <div class="flex flex-col space-y-1">
+            <span class="text-[#8C8C8C] uppercase tracking-wider">DIRECT EMAIL</span>
+            <a href="mailto:navatattya@gmail.com" class="text-base font-bold text-[#F3F1EA] hover:text-[#FF5A1F] transition-colors">
+              navatattya@gmail.com
+            </a>
+          </div>
+
+          <div class="flex flex-col space-y-1">
+            <span class="text-[#8C8C8C] uppercase tracking-wider">HEADQUARTERS</span>
+            <span class="text-[#F3F1EA]">PT Nava Tattva Teknologi</span>
+            <span class="text-[#8C8C8C]">Jakarta, Indonesia — Global Remote Engagements</span>
+          </div>
+
+          <div class="flex flex-col space-y-1">
+            <span class="text-[#8C8C8C] uppercase tracking-wider">CURRENT AVAILABILITY</span>
+            <div class="flex items-center gap-2 text-[#10B981] font-semibold">
+              <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+              <span>Accepting Q2/Q3 2026 Projects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Structured Inquiry Form (Cols 6-12) -->
+      <div class="lg:col-span-7 bg-[#1C1C1C] border border-white/10 p-8 sm:p-10 rounded-2xl">
+        <form id="contact-form" class="space-y-6">
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label for="contact-name" class="block font-mono text-xs uppercase tracking-wider text-[#A0A0A0]">
+                Name &amp; Organization *
+              </label>
+              <input
+                type="text"
+                id="contact-name"
+                required
+                placeholder="e.g. Maya Chen, Acme Corp"
+                class="w-full px-4 py-3 rounded bg-[#111111] border border-white/10 text-sm text-[#F3F1EA] placeholder-[#5A5A5A] focus:outline-none focus:border-[#FF5A1F] font-sans"
+              />
+            </div>
+
+            <div class="space-y-2">
+              <label for="contact-email" class="block font-mono text-xs uppercase tracking-wider text-[#A0A0A0]">
+                Work Email Address *
+              </label>
+              <input
+                type="email"
+                id="contact-email"
+                required
+                placeholder="maya@company.com"
+                class="w-full px-4 py-3 rounded bg-[#111111] border border-white/10 text-sm text-[#F3F1EA] placeholder-[#5A5A5A] focus:outline-none focus:border-[#FF5A1F] font-sans"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label for="contact-practice" class="block font-mono text-xs uppercase tracking-wider text-[#A0A0A0]">
+              Primary Practice of Interest
+            </label>
+            <select
+              id="contact-practice"
+              class="w-full px-4 py-3 rounded bg-[#111111] border border-white/10 text-sm text-[#F3F1EA] focus:outline-none focus:border-[#FF5A1F] font-mono text-xs"
+            >
+              <option value="COMMERCE / 01">COMMERCE / 01 — Shopify &amp; Headless Architecture</option>
+              <option value="SOFTWARE / 02">SOFTWARE / 02 — SaaS &amp; Distributed Backend</option>
+              <option value="INTELLIGENCE / 03">INTELLIGENCE / 03 — Applied AI &amp; Document Automation</option>
+              <option value="LABS / 04">LABS / 04 — Venture Prototype &amp; Foundry</option>
+              <option value="FULL SCOPE">FULL SCOPE / Multi-system Engagement</option>
+            </select>
+          </div>
+
+          <div class="space-y-2">
+            <label for="contact-message" class="block font-mono text-xs uppercase tracking-wider text-[#A0A0A0]">
+              Project Scope &amp; Engineering Goals *
+            </label>
+            <textarea
+              id="contact-message"
+              required
+              rows="4"
+              placeholder="Tell us about the system requirements, estimated timeline, and core technical challenges..."
+              class="w-full px-4 py-3 rounded bg-[#111111] border border-white/10 text-sm text-[#F3F1EA] placeholder-[#5A5A5A] focus:outline-none focus:border-[#FF5A1F] font-sans"
+            ></textarea>
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded bg-[#FF5A1F] hover:bg-[#E04810] text-[#F3F1EA] font-mono text-xs font-bold uppercase tracking-wider transition-all duration-150 transform hover:-translate-y-0.5"
+            >
+              <span>Transmit Initiative Brief</span>
+              <span>→</span>
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const nameInput = document.getElementById('contact-name') as HTMLInputElement;
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!nameInput?.value) return;
+
+    const toast = document.getElementById('nava-toast');
+    const toastMsg = document.getElementById('nava-toast-msg');
+
+    if (toast && toastMsg) {
+      toastMsg.textContent = `Brief received from ${nameInput.value}. Engineering team will respond within 24h.`;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 4000);
+    }
+
+    form.reset();
+  });
+</script>

@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import '@fontsource-variable/manrope';
+import '@fontsource/ibm-plex-mono/400.css';
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
+import GoogleTagManager from '../components/GoogleTagManager.astro';
+import GoogleTagManagerNoScript from '../components/GoogleTagManagerNoScript.astro';
+import PostHog from '../components/PostHog.astro';
+import { getOrganizationSchema, getWebPageSchema, getWebSiteSchema } from '../utils/seo';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  image?: string;
+  type?: string;
+  measurementId?: string;
+  gtmId?: string;
+  schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title = 'Nava Tattva — Software Development Agency in Jakarta',
+  description = 'Independent software agency in Jakarta. Nava Tattva designs and builds custom software, commerce platforms, mobile apps, and applied AI systems.',
+  keywords = 'software agency Jakarta, software development Indonesia, custom software development, headless commerce, Shopify Plus agency Jakarta, AI workflow automation, SaaS development, Next.js agency, PT Nava Tattva Teknologi',
+  image = '/og-image.png',
+  type = 'website',
+  measurementId,
+  gtmId,
+  schema: pageSchema
+} = Astro.props;
+
+const rawSiteUrl = Astro.site?.href || process.env.SITE_URL || process.env.APP_URL || 'https://navatattva.com';
+const siteUrl = rawSiteUrl.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, `${siteUrl}/`);
+const ogImageUrl = new URL(image, `${siteUrl}/`);
+
+const defaultOrgSchema = getOrganizationSchema(siteUrl);
+const defaultWebSiteSchema = getWebSiteSchema(siteUrl);
+const defaultWebPageSchema = getWebPageSchema({
+  url: canonical.href,
+  title,
+  description,
+  image: ogImageUrl.href,
+  siteUrl
+});
+
+const allSchemas = [
+  defaultOrgSchema,
+  defaultWebSiteSchema,
+  defaultWebPageSchema,
+  ...(Array.isArray(pageSchema) ? pageSchema : pageSchema ? [pageSchema] : [])
+];
+---
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/>
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<link rel="alternate" hreflang="en" href={canonical}/>
+<link rel="alternate" hreflang="x-default" href={canonical}/>
+<meta name="theme-color" content="#f4f3ef"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
+<meta name="keywords" content={keywords}/>
+<meta name="author" content="PT Nava Tattva Teknologi"/>
+<meta name="publisher" content={siteUrl}/>
+<meta name="format-detection" content="telephone=no"/>
+<meta name="geo.region" content="ID-JK"/>
+<meta name="geo.placename" content="Jakarta"/>
+<meta name="geo.position" content="-6.2088;106.8456"/>
+<meta name="ICBM" content="-6.2088, 106.8456"/>
+<meta name="language" content="English"/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<link rel="icon" href="/favicon.ico"/>
+<link rel="apple-touch-icon" href="/nava-symbol.svg"/>
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={type}/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/>
+<meta property="og:url" content={canonical}/>
+<meta property="og:site_name" content="Nava Tattva"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:image" content={ogImageUrl}/>
+<meta property="og:image:url" content={ogImageUrl}/>
+<meta property="og:image:secure_url" content={ogImageUrl}/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:alt" content="Nava Tattva — Thoughtfully engineered. Built to matter."/>
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:url" content={canonical}/>
+<meta name="twitter:title" content={title}/>
+<meta name="twitter:description" content={description}/>
+<meta name="twitter:image" content={ogImageUrl}/>
+<meta name="twitter:image:alt" content="Nava Tattva — Thoughtfully engineered. Built to matter."/>
+
+<!-- JSON-LD Structured Data -->
+{allSchemas.map((s) => (
+  <script type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, '\\u003c')}/>
+))}
+
+<GoogleAnalytics measurementId={measurementId} />
+<GoogleTagManager gtmId={gtmId} />
+<PostHog />
+</head>
+
+<body>
+<GoogleTagManagerNoScript gtmId={gtmId} />
+<a class="skip-link" href="#main">Skip to content</a><slot/><script>import '../scripts/motion';</script></body>
+</html>

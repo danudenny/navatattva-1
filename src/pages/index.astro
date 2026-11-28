@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/studio/Navigation.astro';
+import Closing from '../components/studio/Closing.astro';
+import Partners from '../components/studio/Partners.astro';
+import Testimonials from '../components/studio/Testimonials.astro';
+import { PRACTICES } from '../data/agency';
+import { CLIENTS } from '../data/clients';
+import { getBreadcrumbSchema, getFaqSchema, getPortfolioSchema } from '../utils/seo';
+
+export const prerender = true;
+
+const faqs = [
+  {
+    question: 'What can you help us build?',
+    answer: 'We design and develop commerce websites, custom web and mobile applications, SaaS platforms, and AI-powered workflows. We can start with a new idea or improve an existing system.'
+  },
+  {
+    question: 'Can you work with our existing team?',
+    answer: 'Yes. We can collaborate with your designers, developers, and product owners, or take responsibility for an agreed project from discovery through delivery.'
+  },
+  {
+    question: 'Do you work with businesses outside Indonesia?',
+    answer: 'Yes. We are based in Jakarta and collaborate with clients across Southeast Asia, Australia, and worldwide using remote-first workflows and overlapping time zones.'
+  },
+  {
+    question: 'How do we get started?',
+    answer: 'Send us a note or schedule a conversation. We will discuss your goals, explore the technical requirements, and propose a clear roadmap with deliverables and timelines.'
+  }
+];
+
+const siteUrl = (Astro.site?.href || process.env.SITE_URL || process.env.APP_URL || 'https://navatattva.com').replace(/\/$/, '');
+const faqSchema = getFaqSchema(faqs);
+const portfolioSchema = getPortfolioSchema(CLIENTS, siteUrl);
+const homeBreadcrumb = getBreadcrumbSchema([{ name: 'Home', url: `${siteUrl}/` }]);
+---
+<Layout
+  title="Nava Tattva — Software Development Agency in Jakarta"
+  description="Independent software agency in Jakarta. Nava Tattva designs and builds custom software, commerce platforms, mobile apps, and applied AI systems."
+  schema={[faqSchema, portfolioSchema, homeBreadcrumb]}
+>
+<Navigation/>
+<main id="main">
+<section class="hero wrap">
+  <div class="hero-stage">
+    <div class="hero-copy">
+      <h1><span class="hero-line">Thoughtfully</span><span class="hero-line">engineered.</span><span class="hero-line soft">Built to matter.</span></h1>
+      <div class="hero-bottom"><p>We turn complex challenges into <strong>clear, beautifully built digital products.</strong> Strategy, design, and engineering. Together.</p><div class="hero-actions"><a href="#contact" class="pill dark">Start a project</a><a href="#expertise" class="text-link">Explore our expertise</a></div></div>
+    </div>
+    <div class="sculpture" aria-hidden="true"><div class="identity-orbit"></div><img class="hero-symbol" src="/nava-symbol.svg" width="320" height="355" fetchpriority="high" decoding="sync" alt="" /></div>
+  </div>
+</section>
+<section id="studio" class="studio-section wrap section-space"><h2 data-reveal>Good software does more<br />than function.<br /><span class="muted">It moves you forward.</span></h2><div class="studio-copy"><p>We’re Nava Tattva, an independent software agency based in Jakarta. We bring clear thinking, considered design, and serious engineering to the same table.</p><p>From commerce experiences to custom platforms and applied AI, we build around what your business actually needs. Every decision has a reason. Every detail has a job.</p></div></section>
+<section id="expertise" class="expertise-section wrap section-space"><div class="section-heading"><div><h2 data-reveal>Different disciplines.<br /><em>One connected mind.</em></h2></div><p>From the first “what if”<br />to the next release.</p></div><div class="service-list">{PRACTICES.map((service)=><a class="service-row" href={`/services/${service.id}/`}><h3>{service.title}</h3><p>{service.shortSummary}</p><span class="service-action">Explore</span></a>)}</div></section>
+<Partners />
+<Testimonials />
+<section id="approach" class="approach-section section-space"><div class="wrap"><div class="section-heading"><div><h2 data-reveal>Close to the problem.<br /><em>Closer to your team.</em></h2></div><p>No handoff maze. We stay involved<br />from the first question to what’s next.</p></div><div class="process-grid">{[{n:'01',title:'Find the real problem.',text:'We listen, question assumptions, and map the constraints. A shared understanding before a single line of code.'},{n:'02',title:'Make it tangible.',text:'We turn ideas into prototypes. Test the experience, choose the architecture, and agree on what success looks like.'},{n:'03',title:'Build. Learn. Evolve.',text:'Working software in focused iterations. Clear communication, careful testing, and a foundation your team can own.'}].map(p=><article data-reveal><span class="process-number">{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></article>)}</div></div></section>
+<section id="faq" class="faq-section wrap section-space"><div><h2>Before we<br /><em>say hello.</em></h2></div><div class="faq-list"><details><summary>What can you help us build?<span>+</span></summary><p>We design and develop commerce websites, custom web and mobile applications, SaaS platforms, and AI-powered workflows. We can start with a new idea or improve an existing system.</p></details><details><summary>Can you work with our existing team?<span>+</span></summary><p>Yes. We can collaborate with your designers, developers, and product owners, or take responsibility for an agreed project from discovery through delivery.</p></details><details><summary>Do you work with businesses outside Indonesia?<span>+</span></summary><p>Yes. We are based in Jakarta and collaborate remotely. We agree on communication, meeting overlap, and delivery milestones at the start of each engagement.</p></details><details><summary>How do we get started?<span>+</span></summary><p>Email navatattya@gmail.com with a short description of your idea, where you are today, and any timing constraints. Together we can define the scope and next steps.</p></details></div></section>
+<Closing/>
+</main>
+</Layout>

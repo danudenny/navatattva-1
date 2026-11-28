@@ -1,0 +1,252 @@
+---
+import { TESTIMONIALS } from '../../data/testimonials';
+---
+<section id="testimonials" class="testimonials-section wrap" aria-labelledby="testimonials-title">
+  <div class="testimonials-heading">
+    <div>
+      <h2 id="testimonials-title" data-reveal>In their words.<br /><em>What changed after launch.</em></h2>
+    </div>
+    <p>Each build started with an everyday bottleneck—slow manual updates, disconnected ops tools, or unclear positioning online.</p>
+  </div>
+
+  <div
+    class="testimonial-carousel"
+    data-testimonial-carousel
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Client testimonials"
+  >
+    <div class="testimonial-controls">
+      <div class="testimonial-progress" aria-label="Choose a testimonial">
+        <span class="testimonial-counter" data-testimonial-counter aria-hidden="true">01 / {String(TESTIMONIALS.length).padStart(2, '0')}</span>
+        <div class="testimonial-dots" role="tablist" aria-label="Client testimonial slides">
+          {TESTIMONIALS.map((item, index) => (
+            <button
+              type="button"
+              role="tab"
+              class={`testimonial-dot${index === 0 ? ' is-active' : ''}`}
+              data-testimonial-dot={index}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-label={`Show testimonial from ${item.person}, ${item.clientName}`}
+              title={`${item.clientName} — ${item.person}`}
+            ></button>
+          ))}
+        </div>
+      </div>
+
+      <div class="testimonial-arrows">
+        <button
+          type="button"
+          class="testimonial-nav-btn"
+          data-testimonial-prev
+          aria-label="Previous testimonial"
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+        <button
+          type="button"
+          class="testimonial-nav-btn"
+          data-testimonial-next
+          aria-label="Next testimonial"
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+
+    <p id="testimonial-live-status" class="sr-only" role="status" aria-live="polite"></p>
+
+    <div class="testimonial-track" data-testimonial-track tabindex="0" aria-label="Client testimonials slider">
+      {TESTIMONIALS.map((item, index) => (
+        <figure
+          class="testimonial-entry"
+          data-testimonial-slide={index}
+          data-client-label={`${item.clientName} — ${item.person}`}
+          aria-roledescription="slide"
+          aria-label={`${index + 1} of ${TESTIMONIALS.length}: ${item.clientName}`}
+        >
+          <div class="testimonial-top">
+            <div class="testimonial-brand">
+              <span class={`testimonial-logo-box${item.logoDark ? ' is-dark' : ''}`} aria-hidden="true">
+                <img
+                  src={item.logo}
+                  alt=""
+                  width="28"
+                  height="28"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  class={`testimonial-logo-img${item.logoZoom ? ' is-zoom' : ''}`}
+                />
+              </span>
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="testimonial-client-link"
+                aria-label={`${item.clientName} (${item.domain}, opens in a new tab)`}
+              >
+                <span>{item.clientName}</span>
+                <span class="testimonial-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <span class="testimonial-problem">{item.problemSolved}</span>
+          </div>
+
+          <blockquote class="testimonial-quote">
+            <p>“{item.quote}”</p>
+          </blockquote>
+
+          <figcaption class="testimonial-author">
+            <strong class="testimonial-person">{item.person}</strong>
+            <span class="testimonial-role">{item.role} · {item.clientName}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('[data-testimonial-carousel]');
+  const track = carousel?.querySelector<HTMLElement>('[data-testimonial-track]');
+  const slides = Array.from(carousel?.querySelectorAll<HTMLElement>('[data-testimonial-slide]') ?? []);
+  const dots = Array.from(carousel?.querySelectorAll<HTMLButtonElement>('[data-testimonial-dot]') ?? []);
+  const prevBtn = carousel?.querySelector<HTMLButtonElement>('[data-testimonial-prev]');
+  const nextBtn = carousel?.querySelector<HTMLButtonElement>('[data-testimonial-next]');
+  const counterEl = carousel?.querySelector<HTMLElement>('[data-testimonial-counter]');
+  const liveStatus = document.getElementById('testimonial-live-status');
+
+  if (carousel && track && slides.length > 0) {
+    let activeIndex = 0;
+    let suppressScrollSyncUntil = 0;
+    const total = slides.length;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const getVisibleCount = () => (window.innerWidth <= 700 ? 1 : 2);
+
+    const setActiveUI = (index: number, announce = false) => {
+      activeIndex = Math.max(0, Math.min(index, total - 1));
+      dots.forEach((dot, i) => {
+        const isActive = i === activeIndex;
+        dot.classList.toggle('is-active', isActive);
+        dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      if (counterEl) {
+        counterEl.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      }
+
+      if (announce && liveStatus) {
+        const label = slides[activeIndex]?.dataset.clientLabel || '';
+        liveStatus.textContent = `Testimonial ${activeIndex + 1} of ${total}: ${label}`;
+      }
+    };
+
+    const goToSlide = (targetIndex: number, announce = true) => {
+      const wrapped = ((targetIndex % total) + total) % total;
+      const slide = slides[wrapped];
+      if (!slide) return;
+
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const targetLeft = Math.min(slide.offsetLeft, maxScroll);
+
+      suppressScrollSyncUntil = Date.now() + 650;
+      track.scrollTo({
+        left: targetLeft,
+        behavior: reducedMotion.matches ? 'auto' : 'smooth',
+      });
+
+      setActiveUI(wrapped, announce);
+    };
+
+    prevBtn?.addEventListener('click', () => {
+      const visible = getVisibleCount();
+      const maxStart = Math.max(0, total - visible);
+      const target = activeIndex <= 0 ? maxStart : activeIndex - 1;
+      goToSlide(target);
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      const visible = getVisibleCount();
+      const maxStart = Math.max(0, total - visible);
+      const target = activeIndex >= maxStart ? 0 : activeIndex + 1;
+      goToSlide(target);
+    });
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        goToSlide(idx);
+      });
+    });
+
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        nextBtn?.click();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        prevBtn?.click();
+      }
+    });
+
+    let scrollTimer: number | undefined;
+    track.addEventListener(
+      'scroll',
+      () => {
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(() => {
+          if (Date.now() < suppressScrollSyncUntil) return;
+          const scrollLeft = track.scrollLeft;
+          let closestIndex = 0;
+          let closestDist = Infinity;
+          slides.forEach((slide, idx) => {
+            const dist = Math.abs(slide.offsetLeft - scrollLeft);
+            if (dist < closestDist) {
+              closestDist = dist;
+              closestIndex = idx;
+            }
+          });
+          if (closestIndex !== activeIndex) {
+            setActiveUI(closestIndex, false);
+          }
+        }, 70);
+      },
+      { passive: true }
+    );
+
+    // Subtle mouse drag-to-scroll on desktop without breaking link clicks
+    let isPointerDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+    let didDrag = false;
+
+    track.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch') return;
+      if ((event.target as HTMLElement).closest('a, button')) return;
+      isPointerDown = true;
+      didDrag = false;
+      startX = event.clientX;
+      startScrollLeft = track.scrollLeft;
+      track.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', (event) => {
+      if (!isPointerDown) return;
+      const dx = event.clientX - startX;
+      if (Math.abs(dx) > 4) didDrag = true;
+      if (didDrag) {
+        track.scrollLeft = startScrollLeft - dx;
+      }
+    });
+
+    const endDrag = () => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      track.classList.remove('is-dragging');
+    };
+
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+  }
+</script>

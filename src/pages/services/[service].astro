@@ -1,0 +1,53 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navigation from '../../components/studio/Navigation.astro';
+import Closing from '../../components/studio/Closing.astro';
+import { PRACTICES } from '../../data/agency';
+import { getServiceSchema, getBreadcrumbSchema } from '../../utils/seo';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return PRACTICES.map((service) => ({
+    params: { service: service.id },
+    props: { service }
+  }));
+}
+
+const service = Astro.props.service ?? PRACTICES.find((p) => p.id === Astro.params.service) ?? PRACTICES[0];
+const titles: Record<string, string> = {
+  commerce: 'Commerce & Flagship Development',
+  software: 'Custom Software & SaaS Development',
+  geospatial: 'Geospatial & Spatial Data Engineering',
+  ai: 'AI & Workflow Automation',
+  labs: 'Product Prototyping & Labs'
+};
+
+const rawSiteUrl = Astro.site?.href || process.env.SITE_URL || process.env.APP_URL || 'https://navatattva.com';
+const siteUrl = rawSiteUrl.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, `${siteUrl}/`);
+
+const serviceSchema = getServiceSchema(
+  {
+    title: titles[service.id],
+    description: service.summary,
+    url: canonical.href,
+    offerings: service.offerings,
+    technologies: service.technologies
+  },
+  siteUrl
+);
+
+const breadcrumbSchema = getBreadcrumbSchema([
+  { name: 'Home', url: `${siteUrl}/` },
+  { name: 'Expertise', url: `${siteUrl}/#expertise` },
+  { name: titles[service.id], url: canonical.href }
+]);
+---
+<Layout
+  title={`${titles[service.id]} — Nava Tattva, Jakarta`}
+  description={service.summary}
+  schema={[serviceSchema, breadcrumbSchema]}
+>
+<Navigation/><main id="main"><section class="service-hero wrap"><a href="/#expertise" class="text-link">All expertise</a><h1>{titles[service.id]}</h1><p>{service.summary}</p><a class="pill dark" href="mailto:navatattya@gmail.com">Discuss your project</a></section><section class="service-detail wrap"><div><h2>{service.descriptor}</h2><ul class="deliverables">{service.offerings.map(item=><li>{item}</li>)}</ul></div><div><h2>The right tools.<br /><em>For the real problem.</em></h2><p class="service-intro">We choose technology around your requirements, your team, and the life of your product. Discovery defines the scope; prototypes test the assumptions; focused releases turn the plan into working software.</p><div class="tech-list">{service.technologies.map(tech=><span>{tech}</span>)}</div><div class="other-services">{PRACTICES.filter(p=>p.id!==service.id).map(p=><a href={`/services/${p.id}/`}>{p.title}</a>)}</div></div></section><Closing/></main>
+</Layout>

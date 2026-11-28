@@ -1,0 +1,262 @@
+---
+// Daily Contemplation Interactive Widget
+---
+
+<section id="contemplate" class="py-24 relative z-20 border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold tracking-wider uppercase">
+        <span class="font-sanskrit text-sm">नित्य तत्त्व विचार</span>
+        <span>• Contemplative Oracle</span>
+      </div>
+      
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+        Align Your Focus with a <span class="text-gradient-gold">Daily Principle</span>
+      </h2>
+      
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+        Before entering deep work, complex negotiations, or creative synthesis, draw a grounding Tattva to anchor your attention in wisdom.
+      </p>
+    </div>
+
+    <!-- Main Interactive Card Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-5xl mx-auto">
+      
+      <!-- Left Box: The Dynamic Drawn Card -->
+      <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-amber-500/30 shadow-[0_0_40px_rgba(245,158,11,0.15)] relative overflow-hidden" id="oracle-card">
+        
+        <!-- Top Metadata -->
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-2">
+            <span class="text-xs px-3 py-1 rounded-full font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30" id="oracle-category">
+              The Realm of Transformation
+            </span>
+            <span class="text-xs text-slate-400 font-mono" id="oracle-order">Principle 07</span>
+          </div>
+
+          <button
+            type="button"
+            id="draw-new-btn"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-amber-300 border border-white/10 hover:border-amber-400/40 transition-all focus:outline-none"
+            title="Draw a different principle"
+          >
+            <svg class="w-3.5 h-3.5 animate-spin-hover" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Draw New</span>
+          </button>
+        </div>
+
+        <!-- Central Display Title -->
+        <div class="space-y-1 mb-6">
+          <div class="flex items-baseline justify-between">
+            <h3 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight" id="oracle-title">
+              Saṃvara
+            </h3>
+            <span class="font-sanskrit text-3xl sm:text-4xl text-amber-300 font-bold" id="oracle-devanagari">
+              संवर
+            </span>
+          </div>
+          <p class="text-sm font-semibold uppercase tracking-wider text-emerald-400" id="oracle-essence">
+            Conscious Stoppage &amp; Intentional Boundaries
+          </p>
+        </div>
+
+        <!-- Contemplation Prompt Box -->
+        <div class="p-5 rounded-2xl bg-slate-950/80 border border-amber-500/20 mb-6 space-y-2">
+          <span class="text-[11px] font-bold text-amber-400 uppercase tracking-widest block">
+            Today's Contemplative Inquiry
+          </span>
+          <p class="text-base sm:text-lg text-slate-100 font-medium italic leading-relaxed" id="oracle-prompt">
+            "What boundary can you uphold today that will protect your deepest creative and spiritual energy?"
+          </p>
+        </div>
+
+        <!-- Daily Practice Challenge -->
+        <div class="space-y-1 mb-6">
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+            Actionable Practice
+          </span>
+          <p class="text-sm text-slate-300 leading-relaxed" id="oracle-practice">
+            Practice 15 minutes of digital or verbal silence before speaking in high-stakes conversations.
+          </p>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+          <button
+            type="button"
+            id="copy-oracle-btn"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 hover:text-white border border-white/10 transition-colors"
+          >
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <span>Copy Today's Inquiry</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Right Box: 60-Second Centering Breath Guide -->
+      <div class="lg:col-span-5 glass-card rounded-3xl p-8 border border-white/10 flex flex-col items-center text-center justify-center space-y-6">
+        
+        <div class="space-y-1">
+          <span class="text-xs font-bold text-amber-400 uppercase tracking-widest block">
+            Somatic Centering
+          </span>
+          <h4 class="font-display text-xl font-bold text-white">
+            60-Second Mindful Presence
+          </h4>
+          <p class="text-xs text-slate-300">
+            Harmonize your nervous system with conscious rhythmic pacing.
+          </p>
+        </div>
+
+        <!-- Breathing Animated Visualizer Circle -->
+        <div class="relative w-44 h-44 flex items-center justify-center">
+          <div id="breath-circle" class="w-32 h-32 rounded-full bg-gradient-to-br from-amber-500/30 via-orange-600/20 to-transparent border border-amber-400/40 flex items-center justify-center shadow-[0_0_30px_rgba(245,158,11,0.25)] transition-all duration-[4000ms] ease-in-out">
+            <span id="breath-text" class="text-xs font-bold text-amber-200 tracking-wider uppercase">Inhale (4s)</span>
+          </div>
+          <div class="absolute inset-0 rounded-full border border-dashed border-amber-500/20 pointer-events-none"></div>
+        </div>
+
+        <!-- Start / Pause Breath Button -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            id="breath-toggle-btn"
+            class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold uppercase tracking-wider hover:bg-amber-400 shadow-md transition-colors"
+          >
+            Start Breath Cycle
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+  import { TATTVAS } from '../data/tattvas';
+
+  const drawBtn = document.getElementById('draw-new-btn');
+  const oracleTitle = document.getElementById('oracle-title');
+  const oracleDevanagari = document.getElementById('oracle-devanagari');
+  const oracleEssence = document.getElementById('oracle-essence');
+  const oraclePrompt = document.getElementById('oracle-prompt');
+  const oraclePractice = document.getElementById('oracle-practice');
+  const oracleCategory = document.getElementById('oracle-category');
+  const oracleOrder = document.getElementById('oracle-order');
+  const copyBtn = document.getElementById('copy-oracle-btn');
+
+  let currentIndex = 6; // starts at Samvara
+
+  function renderTattva(idx: number) {
+    const t = TATTVAS[idx];
+    if (!t) return;
+
+    if (oracleTitle) oracleTitle.textContent = t.transliteration;
+    if (oracleDevanagari) oracleDevanagari.textContent = t.devanagari;
+    if (oracleEssence) {
+      oracleEssence.textContent = t.essence;
+      oracleEssence.style.color = t.color.primary;
+    }
+    if (oraclePrompt) oraclePrompt.textContent = `"${t.reflectionPrompt}"`;
+    if (oraclePractice) oraclePractice.textContent = t.dailyPractice;
+    if (oracleCategory) oracleCategory.textContent = t.categoryLabel;
+    if (oracleOrder) oracleOrder.textContent = `Principle 0${t.order}`;
+  }
+
+  drawBtn?.addEventListener('click', () => {
+    let nextIdx = Math.floor(Math.random() * TATTVAS.length);
+    if (nextIdx === currentIndex) {
+      nextIdx = (nextIdx + 1) % TATTVAS.length;
+    }
+    currentIndex = nextIdx;
+    
+    // Animation bump
+    const card = document.getElementById('oracle-card');
+    card?.classList.add('scale-[0.98]', 'opacity-80');
+    setTimeout(() => {
+      renderTattva(currentIndex);
+      card?.classList.remove('scale-[0.98]', 'opacity-80');
+    }, 150);
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    const t = TATTVAS[currentIndex];
+    const textToCopy = `Navatattva Reflection — ${t.transliteration} (${t.devanagari}): "${t.reflectionPrompt}"\nDaily Practice: ${t.dailyPractice}`;
+    
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      const toast = document.getElementById('tattva-toast');
+      const toastMsg = document.getElementById('toast-msg');
+      const toastIcon = document.getElementById('toast-icon');
+      if (toast && toastMsg && toastIcon) {
+        toastIcon.textContent = '📋';
+        toastMsg.textContent = 'Contemplation copied to clipboard';
+        toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2500);
+      }
+    } catch (err) {
+      console.warn('Copy failed', err);
+    }
+  });
+
+  // Breathing Box Cycle Logic (4s in, 4s hold, 4s out, 4s hold)
+  const breathCircle = document.getElementById('breath-circle');
+  const breathText = document.getElementById('breath-text');
+  const breathToggleBtn = document.getElementById('breath-toggle-btn');
+  
+  let isBreathing = false;
+  let breathInterval: any = null;
+  let step = 0; // 0 = inhale, 1 = hold, 2 = exhale, 3 = rest
+
+  function tickBreath() {
+    if (!breathCircle || !breathText) return;
+    if (step === 0) {
+      breathText.textContent = 'Inhale (4s)';
+      breathCircle.style.transform = 'scale(1.35)';
+      breathCircle.style.boxShadow = '0 0 45px rgba(245, 158, 11, 0.45)';
+    } else if (step === 1) {
+      breathText.textContent = 'Hold (4s)';
+      breathCircle.style.transform = 'scale(1.35)';
+    } else if (step === 2) {
+      breathText.textContent = 'Exhale (4s)';
+      breathCircle.style.transform = 'scale(0.85)';
+      breathCircle.style.boxShadow = '0 0 15px rgba(245, 158, 11, 0.15)';
+    } else if (step === 3) {
+      breathText.textContent = 'Stillness (4s)';
+      breathCircle.style.transform = 'scale(0.85)';
+    }
+    step = (step + 1) % 4;
+  }
+
+  breathToggleBtn?.addEventListener('click', () => {
+    isBreathing = !isBreathing;
+    if (isBreathing) {
+      breathToggleBtn.textContent = 'Stop Breath Guide';
+      breathToggleBtn.classList.replace('bg-amber-500', 'bg-rose-500');
+      step = 0;
+      tickBreath();
+      breathInterval = setInterval(tickBreath, 4000);
+    } else {
+      breathToggleBtn.textContent = 'Start Breath Cycle';
+      breathToggleBtn.classList.replace('bg-rose-500', 'bg-amber-500');
+      clearInterval(breathInterval);
+      if (breathCircle && breathText) {
+        breathCircle.style.transform = 'scale(1)';
+        breathText.textContent = 'Centered';
+      }
+    }
+  });
+</script>

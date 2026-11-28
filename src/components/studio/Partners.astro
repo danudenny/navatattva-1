@@ -1,0 +1,274 @@
+---
+import { CLIENTS, CLIENT_CATEGORIES } from '../../data/clients';
+
+const counts = {
+  all: CLIENTS.length,
+  commerce: CLIENTS.filter((c) => c.category === 'commerce').length,
+  sustainability: CLIENTS.filter((c) => c.category === 'sustainability').length,
+  enterprise: CLIENTS.filter((c) => c.category === 'enterprise').length,
+};
+---
+<section id="clients" class="partners-section wrap" aria-labelledby="clients-title">
+  <div class="partners-heading">
+    <div>
+      <h2 id="clients-title" data-reveal>Selected clients.</h2>
+    </div>
+    <p>Across legal, government, sustainability, energy, maritime, and commerce.</p>
+  </div>
+
+  <div class="client-toolbar">
+    <div class="client-filters" role="group" aria-label="Filter clients by sector">
+      {CLIENT_CATEGORIES.map((cat) => (
+        <button
+          type="button"
+          class={`client-filter-btn${cat.id === 'all' ? ' is-active' : ''}`}
+          data-client-filter={cat.id}
+          aria-pressed={cat.id === 'all' ? 'true' : 'false'}
+        >
+          <span>{cat.label}</span>
+          <span class="client-filter-count">{counts[cat.id]}</span>
+        </button>
+      ))}
+    </div>
+    <p id="client-filter-status" class="sr-only" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="client-showcase" data-client-showcase>
+    <div class="client-ledger" role="tablist" aria-label="Select a client project to preview">
+      {CLIENTS.map((client, index) => {
+        const idx = String(index + 1).padStart(2, '0');
+        const isFirst = index === 0;
+        return (
+          <button
+            type="button"
+            id={`client-tab-${client.id}`}
+            role="tab"
+            aria-selected={isFirst ? 'true' : 'false'}
+            aria-controls={`client-panel-${client.id}`}
+            class={`client-row-btn${isFirst ? ' is-active' : ''}`}
+            data-client-select={client.id}
+            data-category={client.category}
+          >
+            <span class="client-row-index">{idx}</span>
+            <span class={`client-logo-box${client.logoDark ? ' is-dark' : ''}`} aria-hidden="true">
+              <img
+                src={client.logo}
+                alt=""
+                width="32"
+                height="32"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                class={`client-logo-img${client.logoZoom ? ' is-zoom' : ''}`}
+              />
+            </span>
+            <span class="client-row-main">
+              <span class="client-row-name">{client.name}</span>
+              <span class="client-row-sector">{client.sector}</span>
+            </span>
+            <span class="client-row-domain">{client.domain || client.platformNote}</span>
+          </button>
+        );
+      })}
+    </div>
+
+    <div class="client-stage">
+      {CLIENTS.map((client, index) => {
+        const idx = String(index + 1).padStart(2, '0');
+        const isFirst = index === 0;
+        return (
+          <article
+            id={`client-panel-${client.id}`}
+            role="tabpanel"
+            aria-labelledby={`client-tab-${client.id}`}
+            class={`client-stage-panel${isFirst ? ' is-active' : ''}`}
+            data-client-panel={client.id}
+            hidden={!isFirst}
+          >
+            <div
+              class={`client-shot${client.shotContain ? ' is-contain' : ''}`}
+              style={client.shotBg ? `background: ${client.shotBg};` : undefined}
+            >
+              {client.screenshot ? (
+                <img
+                  src={client.screenshot}
+                  alt={`${client.name} preview`}
+                  width="1280"
+                  height="720"
+                  loading={isFirst ? 'eager' : 'lazy'}
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  class={`client-shot-img${client.shotContain ? ' is-contain' : ''}`}
+                />
+              ) : (
+                <div class={`client-app-stage client-app-stage--${client.appPreview || 'store'}`} aria-hidden="true">
+                  <div class="client-phone-frame">
+                    <div class="client-phone-notch"></div>
+                    <div class="client-phone-head">
+                      <img src="/logos/stylo.png" alt="" width="88" height="20" class="client-phone-wordmark" />
+                      <span class="client-phone-badge">{client.appPreview === 'delivery' ? 'Courier' : 'Store'}</span>
+                    </div>
+                    {client.appPreview === 'delivery' ? (
+                      <div class="client-phone-body">
+                        <div class="client-phone-card is-dark">
+                          <span class="client-phone-kicker">Active Dispatch · #ST-408</span>
+                          <strong>60-Min Try n’ Buy Drop</strong>
+                          <span>Kemang → Senopati, Jakarta</span>
+                        </div>
+                        <div class="client-phone-row">
+                          <span>Courier Route</span>
+                          <span>In Transit</span>
+                        </div>
+                        <div class="client-phone-row">
+                          <span>POD Verification</span>
+                          <span>Ready</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div class="client-phone-body">
+                        <div class="client-phone-card">
+                          <span class="client-phone-kicker">Curated Drop</span>
+                          <strong>Fashion, Kids &amp; Beauty</strong>
+                          <span>Try n’ Buy · 60m Express</span>
+                        </div>
+                        <div class="client-phone-grid">
+                          <div class="client-phone-tile"><span>Outerwear</span></div>
+                          <div class="client-phone-tile"><span>Footwear</span></div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div class="client-stage-body">
+              <div class="client-stage-meta">
+                <span class="client-index" data-stage-index>{idx} · {client.sector}</span>
+                <span class="client-stack">{client.stack}</span>
+              </div>
+
+              <div class="client-stage-head">
+                <div class="client-identity">
+                  <span class={`client-logo-box is-stage${client.logoDark ? ' is-dark' : ''}`} aria-hidden="true">
+                    <img
+                      src={client.logo}
+                      alt=""
+                      width="44"
+                      height="44"
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                      class={`client-logo-img${client.logoZoom ? ' is-zoom' : ''}`}
+                    />
+                  </span>
+                  <h3 class={`client-name client-${client.style}`}>{client.name}</h3>
+                </div>
+
+                {client.url ? (
+                  <a
+                    href={client.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="client-visit-link"
+                    aria-label={`Visit ${client.name} website (${client.domain}, opens in a new tab)`}
+                  >
+                    <span>Visit {client.domain}</span>
+                    <span class="client-arrow" aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <span class="client-domain client-platform">{client.platformNote}</span>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  const showcase = document.querySelector<HTMLElement>('[data-client-showcase]');
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-client-filter]'));
+  const rowButtons = Array.from(showcase?.querySelectorAll<HTMLButtonElement>('[data-client-select]') ?? []);
+  const panels = Array.from(showcase?.querySelectorAll<HTMLElement>('[data-client-panel]') ?? []);
+  const filterStatus = document.getElementById('client-filter-status');
+
+  const selectClient = (clientId: string) => {
+    rowButtons.forEach((btn) => {
+      const isSelected = btn.dataset.clientSelect === clientId;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+    });
+
+    panels.forEach((panel) => {
+      const isSelected = panel.dataset.clientPanel === clientId;
+      panel.hidden = !isSelected;
+      panel.classList.toggle('is-active', isSelected);
+    });
+  };
+
+  rowButtons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.clientSelect;
+      if (id) selectClient(id);
+    });
+
+    btn.addEventListener('keydown', (event) => {
+      const visibleRows = rowButtons.filter((r) => !r.hidden);
+      const currentPos = visibleRows.indexOf(btn);
+      if (currentPos === -1) return;
+
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        const nextRow = visibleRows[(currentPos + 1) % visibleRows.length];
+        nextRow.focus();
+        if (nextRow.dataset.clientSelect) selectClient(nextRow.dataset.clientSelect);
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        const prevRow = visibleRows[(currentPos - 1 + visibleRows.length) % visibleRows.length];
+        prevRow.focus();
+        if (prevRow.dataset.clientSelect) selectClient(prevRow.dataset.clientSelect);
+      }
+    });
+  });
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.clientFilter || 'all';
+      const label = button.querySelector('span')?.textContent?.trim() || filter;
+
+      filterButtons.forEach((btn) => {
+        const active = btn === button;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      let visibleCount = 0;
+      let firstVisibleId = '';
+      let activeStillVisible = false;
+
+      rowButtons.forEach((row) => {
+        const matches = filter === 'all' || row.dataset.category === filter;
+        row.hidden = !matches;
+        if (matches) {
+          visibleCount += 1;
+          if (!firstVisibleId) firstVisibleId = row.dataset.clientSelect || '';
+          const idxStr = String(visibleCount).padStart(2, '0');
+          const idxEl = row.querySelector('.client-row-index');
+          if (idxEl) idxEl.textContent = idxStr;
+          if (row.classList.contains('is-active')) activeStillVisible = true;
+        }
+      });
+
+      if (!activeStillVisible && firstVisibleId) {
+        selectClient(firstVisibleId);
+      }
+
+      if (filterStatus) {
+        filterStatus.textContent = `Showing ${visibleCount} ${filter === 'all' ? '' : `${label.toLowerCase()} `}clients`;
+      }
+    });
+  });
+</script>

@@ -1,0 +1,21 @@
+{
+  "name": "Nava Tattva",
+  "short_name": "Nava Tattva",
+  "description": "Independent software development agency in Jakarta building custom software, commerce platforms, mobile apps, and applied AI systems.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f3ef",
+  "theme_color": "#f4f3ef",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/nava-symbol.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+---
+import { PRINCIPLES } from '../data/agency';
+---
+
+<section id="principles" class="py-20 sm:py-28 border-b border-[#111111]/10 bg-[#F3F1EA]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Top System Header -->
+    <div class="max-w-3xl mb-16 space-y-3">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5A1F] font-bold">
+        06 / BRAND PERSONALITY &amp; PRINCIPLES
+      </p>
+      <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#111111]">
+        How we think and engineer.
+      </h2>
+      <p class="text-base sm:text-lg text-[#5A5A5A] leading-relaxed">
+        Five foundational tenets that dictate every architectural choice, line of code, and client interaction at Nava Tattva.
+      </p>
+    </div>
+
+    <!-- 5 Principles Accordion/List -->
+    <div class="divide-y divide-[#111111]/10 border-y border-[#111111]/10">
+      {
+        PRINCIPLES.map((principle) => (
+          <div class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start group hover:bg-[#FAF9F5] transition-colors px-2 sm:px-4 rounded-xl">
+            
+            <!-- Index & Name (Cols 1-4) -->
+            <div class="lg:col-span-4 flex items-baseline gap-4">
+              <span class="font-mono text-xs font-bold text-[#FF5A1F]">
+                [{principle.number}]
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-[#111111] uppercase tracking-tight group-hover:text-[#FF5A1F] transition-colors">
+                {principle.name}
+              </h3>
+            </div>
+
+            <!-- Tagline (Cols 5-8) -->
+            <div class="lg:col-span-4">
+              <p class="font-mono text-xs sm:text-sm font-bold text-[#111111] uppercase tracking-wider">
+                {principle.tagline}
+              </p>
+            </div>
+
+            <!-- Description (Cols 9-12) -->
+            <div class="lg:col-span-4">
+              <p class="text-sm text-[#5A5A5A] leading-relaxed">
+                {principle.description}
+              </p>
+            </div>
+
+          </div>
+        ))
+      }
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,63 @@
+---
+interface Props {
+  variant?: 'dark' | 'light';
+  showDescriptor?: boolean;
+  symbolOnly?: boolean;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const {
+  variant = 'dark',
+  showDescriptor = true,
+  symbolOnly = false,
+  size = 'md'
+} = Astro.props;
+
+const isDark = variant === 'dark';
+const textColor = isDark ? 'text-[#111111]' : 'text-[#F3F1EA]';
+const descriptorColor = isDark ? 'text-[#5A5A5A]' : 'text-[#A0A0A0]';
+const strokeColor = isDark ? '#111111' : '#F3F1EA';
+
+const symbolSizes = {
+  sm: 'w-6 h-6',
+  md: 'w-8 h-8',
+  lg: 'w-10 h-10'
+};
+
+const textSizes = {
+  sm: 'text-base',
+  md: 'text-lg',
+  lg: 'text-xl'
+};
+---
+
+<div class="flex items-center gap-3 select-none">
+  <!-- Geometric N Symbol with Signal Point -->
+  <div class={`relative ${symbolSizes[size]} flex items-center justify-center shrink-0`}>
+    <svg viewBox="0 0 36 36" fill="none" class="w-full h-full" aria-hidden="true">
+      <!-- Left Stem -->
+      <line x1="6" y1="30" x2="6" y2="6" stroke={strokeColor} stroke-width="3.5" stroke-linecap="square" />
+      <!-- Diagonal Connector -->
+      <line x1="6" y1="6" x2="30" y2="30" stroke={strokeColor} stroke-width="3.5" stroke-linecap="square" />
+      <!-- Right Stem -->
+      <line x1="30" y1="30" x2="30" y2="12" stroke={strokeColor} stroke-width="3.5" stroke-linecap="square" />
+      <!-- Signal Point / Dot (Page 4: Emergence, beginning of a system) -->
+      <circle cx="30" cy="5" r="3.5" fill="#FF5A1F" />
+    </svg>
+  </div>
+
+  {
+    !symbolOnly && (
+      <div class="flex flex-col leading-none">
+        <span class={`font-bold tracking-tight lowercase ${textSizes[size]} ${textColor}`}>
+          nava tattva
+        </span>
+        {showDescriptor && (
+          <span class={`text-[9px] font-mono tracking-[0.26em] uppercase mt-1 font-semibold ${descriptorColor}`}>
+            TEKNOLOGI
+          </span>
+        )}
+      </div>
+    )
+  }
+</div>

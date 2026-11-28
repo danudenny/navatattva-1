@@ -1,0 +1,70 @@
+---
+import { CAPABILITIES } from '../data/agency';
+---
+
+<section id="capabilities" class="py-20 sm:py-28 bg-[#111111] text-[#F3F1EA] border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Top System Header -->
+    <div class="max-w-3xl mb-16 space-y-3">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#FF5A1F] font-bold">
+        04 / TECHNICAL CAPABILITY MATRIX
+      </p>
+      <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#F3F1EA]">
+        Engineered for precision and scale.
+      </h2>
+      <p class="text-base sm:text-lg text-[#A0A0A0] leading-relaxed">
+        We do not outsource or compromise on technical rigor. Our capabilities are rooted in deterministic software engineering, deep cloud experience, and modern web standards.
+      </p>
+    </div>
+
+    <!-- 4-Column Capabilities Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {
+        CAPABILITIES.map((cap, index) => (
+          <div class="rounded-2xl border border-white/10 bg-[#1C1C1C] p-6 sm:p-8 flex flex-col justify-between space-y-6 hover:border-[#FF5A1F] transition-all">
+            
+            <div class="space-y-4">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-xs text-[#8C8C8C]">
+                <span>CAPABILITY / 0{index + 1}</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]"></span>
+              </div>
+
+              <h3 class="text-lg font-bold text-[#F3F1EA] tracking-tight">
+                {cap.area}
+              </h3>
+
+              <ul class="space-y-2.5 pt-2 text-xs font-mono text-[#DCD8CB]">
+                {cap.items.map((item) => (
+                  <li class="flex items-start gap-2 text-slate-300">
+                    <span class="text-[#FF5A1F] font-bold">↳</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 font-mono text-[10px] text-[#8C8C8C] uppercase">
+              Production Verified Standard
+            </div>
+
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Engineering Quote / Statement (Page 12: Say less. Mean more.) -->
+    <div class="mt-16 p-8 rounded-2xl border border-white/10 bg-[#171717] flex flex-col md:flex-row md:items-center justify-between gap-6 font-mono text-xs">
+      <div class="space-y-1">
+        <span class="text-[#FF5A1F] font-bold uppercase tracking-wider block">[VERBAL IDENTITY]</span>
+        <span class="text-base sm:text-lg text-[#F3F1EA] font-sans font-bold">
+          "Say less. Mean more. Clear thinking over technological theatre."
+        </span>
+      </div>
+      <div class="text-[#8C8C8C] shrink-0">
+        NAVA TATTVA / ENGINEERING SPECIFICATION
+      </div>
+    </div>
+
+  </div>
+</section>

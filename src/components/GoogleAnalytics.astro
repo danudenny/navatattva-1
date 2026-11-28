@@ -1,0 +1,43 @@
+---
+interface Props {
+  measurementId?: string;
+  debug?: boolean;
+}
+
+const {
+  measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || import.meta.env.PUBLIC_GA_ID,
+  debug = import.meta.env.DEV
+} = Astro.props;
+---
+
+{
+  measurementId && (
+    <>
+      <script
+        is:inline
+        async
+        src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
+      ></script>
+      <script is:inline define:vars={{ measurementId, debug }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+
+        gtag('config', measurementId, {
+          send_page_view: true,
+          debug_mode: debug
+        });
+
+        // Listen to Astro view transitions if enabled
+        document.addEventListener('astro:page-load', () => {
+          gtag('config', measurementId, {
+            page_path: window.location.pathname + window.location.search,
+            page_title: document.title
+          });
+        });
+      </script>
+    </>
+  )
+}
